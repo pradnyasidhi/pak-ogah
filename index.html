@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAK OGAH - Pengawas Anggaran dan Korupsi Otomatis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#158066',
+            dark: '#202b28',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-screen w-full overflow-hidden bg-[#e6eee9]">
+
+  <!-- Main Container -->
+  <div class="flex h-full w-full p-4 gap-4">
+    
+    <!-- Left Section: Branding & Mascot -->
+    <div class="relative hidden lg:flex flex-1 rounded-3xl overflow-hidden shadow-xl" style="background-image: url('./bg.png'); background-size: cover; background-position: center;">
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+      
+      <!-- Content Container -->
+      <div class="relative z-10 p-12 flex flex-col justify-between h-full w-full">
+        
+        <!-- Header / Logo Text -->
+        <div class="max-w-xl">
+          <h1 class="text-white text-7xl font-black font-outfit mb-2 drop-shadow-lg" style="text-shadow: 2px 4px 10px rgba(0,0,0,0.5), -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;">
+            PAK<br>OGAH
+          </h1>
+          <p class="text-white text-xl font-bold bg-black/40 p-3 rounded-xl backdrop-blur-sm inline-block border border-white/20 shadow-lg">
+            Pengawas Anggaran dan Korupsi Otomatis<br>
+            <span class="text-emerald-300 font-normal">berbasis Artificial Intelligence</span>
+          </p>
+        </div>
+
+        <!-- Mascot Image -->
+        <div class="absolute bottom-16 left-0 w-2/3 max-w-[600px] animate-float">
+          <!-- Speech Bubble -->
+          <div class="absolute top-10 right-0 bg-white rounded-3xl p-4 font-black font-outfit text-2xl text-red-600 text-center border-4 border-black shadow-xl transform rotate-3" style="border-bottom-left-radius: 4px;">
+            OGAH<br>
+            <span class="text-black">KORUPSI!</span><br>
+            OGAH<br>
+            <span class="text-black">PELANGGARAN!</span>
+          </div>
+          <img src="./mascot.png" alt="Mascot Pak Ogah" class="w-full h-auto drop-shadow-2xl">
+        </div>
+
+        <!-- Bottom Badges -->
+        <div class="flex gap-2 w-full mt-auto mb-12 justify-center bg-dark/80 p-3 rounded-2xl backdrop-blur-md border border-white/10 z-20">
+          <div class="flex items-center gap-2 text-white/90 text-sm font-semibold px-4 py-1 border-r border-white/20 last:border-0">
+            <i data-lucide="shield" class="w-4 h-4 text-emerald-400"></i> MENGHALANGI SEBELUM TERJADI
+          </div>
+          <div class="flex items-center gap-2 text-white/90 text-sm font-semibold px-4 py-1 border-r border-white/20 last:border-0">
+            <i data-lucide="eye" class="w-4 h-4 text-emerald-400"></i> MENGAWASI TANPA HENTI
+          </div>
+          <div class="flex items-center gap-2 text-white/90 text-sm font-semibold px-4 py-1 border-r border-white/20 last:border-0">
+            <i data-lucide="search" class="w-4 h-4 text-emerald-400"></i> MENDETEKSI LEBIH DINI
+          </div>
+          <div class="flex items-center gap-2 text-white/90 text-sm font-semibold px-4 py-1 border-r border-white/20 last:border-0">
+            <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i> MELINDUNGI UANG RAKYAT
+          </div>
+        </div>
+        
+        <!-- Bottom quote -->
+        <div class="text-center text-white/90 font-medium italic z-20">
+          "Kami OGAH! OGAH neko-neko, OGAH melanggar, OGAH merugikan negara!"
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Right Section: Login Form -->
+    <div class="w-full lg:w-[480px] bg-white rounded-3xl shadow-xl flex flex-col relative overflow-hidden">
+      <!-- Decorative pattern top right -->
+      <div class="absolute top-0 right-0 w-32 h-64 opacity-10" style="background-image: radial-gradient(#158066 2px, transparent 2px); background-size: 16px 16px;"></div>
+
+      <div class="flex-1 px-10 py-12 flex flex-col justify-center">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+          <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 relative shadow-glow">
+            <i data-lucide="hand" class="w-12 h-12 text-primary absolute"></i>
+            <i data-lucide="shield" class="w-16 h-16 text-dark absolute opacity-20"></i>
+          </div>
+          <h2 class="text-2xl font-bold font-outfit text-dark">Selamat Datang di <span class="text-primary">PAK OGAH!</span></h2>
+          <p class="text-sm text-gray-500 mt-2">Sistem cerdas untuk menghalangi pelanggaran dan melindungi keuangan negara.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">Username</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <i data-lucide="user" class="w-5 h-5 text-gray-400"></i>
+              </div>
+              <input type="text" id="username" class="block w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Masukkan username" required value="admin">
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">Kata Sandi</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <i data-lucide="lock" class="w-5 h-5 text-gray-400"></i>
+              </div>
+              <input type="password" id="password" class="block w-full pl-12 pr-12 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Masukkan password" required value="pakogah123">
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer hover:text-gray-600">
+                <i data-lucide="eye" class="w-5 h-5 text-gray-400"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Demo Accounts Info -->
+          <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 flex items-start gap-3">
+            <i data-lucide="info" class="w-5 h-5 text-primary mt-0.5 shrink-0"></i>
+            <div class="text-xs text-gray-600 space-y-1">
+              <p class="font-bold text-gray-800 mb-2">Contoh Akun Demo:</p>
+              <div class="flex"><span class="w-16 font-semibold text-primary">Admin</span>: admin / pakogah123</div>
+              <div class="flex"><span class="w-16 font-semibold text-primary">Auditor</span>: auditor / pakogah123</div>
+            </div>
+          </div>
+
+          <div class="pt-4 space-y-3">
+            <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-4 rounded-xl transition-colors flex justify-center items-center gap-2 shadow-lg shadow-primary/30">
+              <i data-lucide="log-in" class="w-5 h-5"></i> MASUK KE PAK OGAH
+            </button>
+            <button type="button" onclick="window.location.href='dashboard.html'" class="w-full bg-white border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-bold py-3 px-4 rounded-xl transition-colors flex justify-center items-center gap-2">
+              <i data-lucide="user-circle" class="w-5 h-5"></i> MASUK SEBAGAI TAMU
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Bottom footer card -->
+      <div class="bg-gray-50 p-6 text-center border-t border-gray-100">
+        <p class="text-sm font-medium text-gray-600">
+          "PAK OGAH selalu siaga, <br>
+          <span class="text-primary font-bold">Uang rakyat aman, negara jaya!</span>"
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+
+    function handleLogin(e) {
+      e.preventDefault();
+      // Simple mock login
+      const user = document.getElementById('username').value;
+      if(user) {
+        localStorage.setItem('pakOgahUser', user);
+        window.location.href = 'dashboard.html';
+      }
+    }
+  </script>
+</body>
+</html>
