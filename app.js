@@ -1,226 +1,258 @@
-// Initialize Lucide icons
-lucide.createIcons();
-
-// Retrieve user from local storage
+// ==========================================
+// INISIALISASI UTAMA
+// ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-  const user = localStorage.getItem('pakOgahUser') || 'Tamu';
-  const nameDisplay = document.getElementById('userNameDisplay');
-  if(nameDisplay) nameDisplay.textContent = user;
-  
-  initCharts();
-  renderAlerts();
-  renderMapPoints();
-});
+    // 1. Render semua ikon Lucide
+    lucide.createIcons();
 
-// Mock Data for Dashboard
-const alertsData = [
-  { id: 1, title: 'Pengadaan Alat Kesehatan', instansi: 'Dinas Kesehatan Prov. X', risk: 'Sangat Tinggi', score: 92, type: 'critical' },
-  { id: 2, title: 'Pembangunan Jalan Desa', instansi: 'Kab. Y - Dinas PUPR', risk: 'Tinggi', score: 78, type: 'high' },
-  { id: 3, title: 'Belanja Modal Peralatan', instansi: 'Dinas Pendidikan Kota Z', risk: 'Tinggi', score: 75, type: 'high' }
-];
-
-function renderAlerts() {
-  const list = document.getElementById('alertsList');
-  if(!list) return;
-  
-  list.innerHTML = alertsData.map(alert => {
-    const isCritical = alert.type === 'critical';
-    return `
-      <div class="bg-white/5 rounded-xl p-3 border border-white/5 flex gap-3 cursor-pointer hover:bg-white/10 transition group relative overflow-hidden">
-        ${isCritical ? '<div class="absolute left-0 top-0 bottom-0 w-1 bg-red-500"></div>' : '<div class="absolute left-0 top-0 bottom-0 w-1 bg-orange-500"></div>'}
-        <div class="w-10 h-10 rounded-lg ${isCritical ? 'bg-red-500/20 text-red-500' : 'bg-orange-500/20 text-orange-400'} flex items-center justify-center shrink-0">
-          <i data-lucide="alert-triangle"></i>
-        </div>
-        <div class="flex-1">
-          <p class="text-xs font-bold text-white mb-0.5 group-hover:text-emerald-400 transition">${alert.title}</p>
-          <p class="text-[10px] text-gray-400">${alert.instansi}</p>
-        </div>
-        <div class="text-right">
-          <p class="text-[10px] ${isCritical ? 'text-red-400' : 'text-orange-400'} font-bold">Risiko ${alert.risk}</p>
-          <p class="text-xs text-white font-bold">Skor ${alert.score}<span class="text-[10px] text-gray-500">/100</span></p>
-        </div>
-      </div>
-    `;
-  }).join('');
-  lucide.createIcons();
-}
-
-function initCharts() {
-  // Common chart options for dark theme
-  Chart.defaults.color = '#9ca3af';
-  Chart.defaults.font.family = 'Inter';
-  
-  // Trend Chart
-  const trendCtx = document.getElementById('trendChart');
-  if(trendCtx) {
-    new Chart(trendCtx, {
-      type: 'line',
-      data: {
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
-        datasets: [
-          { label: 'Risiko Tinggi', data: [20, 35, 45, 60, 80, 110], borderColor: '#ef4444', backgroundColor: '#ef4444', tension: 0.4, borderWidth: 2, pointRadius: 2 },
-          { label: 'Risiko Sedang', data: [40, 50, 65, 55, 75, 95], borderColor: '#eab308', backgroundColor: '#eab308', tension: 0.4, borderWidth: 2, pointRadius: 2 },
-          { label: 'Risiko Rendah', data: [100, 110, 95, 120, 130, 150], borderColor: '#22c55e', backgroundColor: '#22c55e', tension: 0.4, borderWidth: 2, pointRadius: 2 },
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'bottom', labels: { boxWidth: 8, usePointStyle: true, padding: 15, font: { size: 10 } } }
-        },
-        scales: {
-          y: { grid: { color: 'rgba(255,255,255,0.05)' }, beginAtZero: true },
-          x: { grid: { display: false } }
-        }
-      }
-    });
-  }
-
-  // Pie Chart
-  const pieCtx = document.getElementById('pieChart');
-  if(pieCtx) {
-    new Chart(pieCtx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Pengadaan Barang', 'Penyalahgunaan Anggaran', 'Mark Up', 'Konflik Kepentingan', 'Lainnya'],
-        datasets: [{
-          data: [45, 25, 15, 10, 5],
-          backgroundColor: ['#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#10b981'],
-          borderWidth: 0,
-          hoverOffset: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '70%',
-        plugins: {
-          legend: { position: 'right', labels: { boxWidth: 8, usePointStyle: true, font: { size: 10 } } }
-        }
-      }
-    });
-  }
-}
-
-function renderMapPoints() {
-  const container = document.getElementById('mapPoints');
-  if(!container) return;
-
-  // Fake points spread across map
-  const points = [
-    { x: '25%', y: '45%', type: 'high', name: 'Sumatera Utara' },
-    { x: '30%', y: '60%', type: 'medium', name: 'Sumatera Selatan' },
-    { x: '40%', y: '75%', type: 'critical', name: 'DKI Jakarta' },
-    { x: '45%', y: '80%', type: 'high', name: 'Jawa Barat' },
-    { x: '50%', y: '75%', type: 'medium', name: 'Jawa Tengah' },
-    { x: '55%', y: '85%', type: 'low', name: 'Jawa Timur' },
-    { x: '60%', y: '50%', type: 'low', name: 'Kalimantan Timur' },
-    { x: '75%', y: '65%', type: 'medium', name: 'Sulawesi Selatan' },
-    { x: '90%', y: '70%', type: 'critical', name: 'Papua' }
-  ];
-
-  container.innerHTML = points.map(p => {
-    let colorClass = 'risk-low';
-    if(p.type === 'medium') colorClass = 'risk-medium';
-    if(p.type === 'high') colorClass = 'risk-high pulse-point';
-    if(p.type === 'critical') colorClass = 'risk-critical pulse-point';
-    
-    return `
-      <div class="risk-point ${colorClass}" style="left: ${p.x}; top: ${p.y};">
-        <div class="tooltip">${p.name}<br><span class="font-bold opacity-80">Klik untuk detail</span></div>
-      </div>
-    `;
-  }).join('');
-}
-
-// Modal Logic
-function toggleInputModal() {
-  const modal = document.getElementById('inputModal');
-  if(modal.classList.contains('hidden')) {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    resetModal();
-  } else {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-}
-
-function resetModal() {
-  document.getElementById('aiForm').style.display = 'block';
-  document.getElementById('aiForm').reset();
-  document.getElementById('aiLoadingState').classList.add('hidden');
-  document.getElementById('aiLoadingState').classList.remove('flex');
-  document.getElementById('aiResultState').classList.add('hidden');
-}
-
-// AI Simulation Logic
-let currentAnalyzedData = null;
-
-function processAiAnalysis(e) {
-  e.preventDefault();
-  const projectName = document.getElementById('aiProjectName').value;
-  const budget = document.getElementById('aiProjectBudget').value;
-  
-  // Hide form, show loading
-  document.getElementById('aiForm').style.display = 'none';
-  const loading = document.getElementById('aiLoadingState');
-  loading.classList.remove('hidden');
-  loading.classList.add('flex');
-
-  // Simulate network request & AI processing
-  setTimeout(() => {
-    loading.classList.add('hidden');
-    loading.classList.remove('flex');
-    
-    // Generate fake AI response
-    let score = Math.floor(Math.random() * 40) + 50; // Random score 50-90
-    if(budget > 5000000000) score += 10; // Higher budget = higher fake risk
-    
-    let riskLabel, riskColor, riskReason;
-    if(score >= 80) {
-      riskLabel = 'SANGAT TINGGI';
-      riskColor = 'text-red-500 border-red-500/30 bg-red-500/20';
-      riskReason = 'Indikasi Mark-up harga material mencapai 350% di atas Harga Perkiraan Sendiri (HPS). Pola tender berulang dengan penyedia yang sama.';
-    } else if(score >= 60) {
-      riskLabel = 'TINGGI';
-      riskColor = 'text-orange-500 border-orange-500/30 bg-orange-500/20';
-      riskReason = 'Spesifikasi teknis terlalu mengarah pada satu merk tertentu, membatasi persaingan sehat.';
-    } else {
-      riskLabel = 'SEDANG';
-      riskColor = 'text-yellow-500 border-yellow-500/30 bg-yellow-500/20';
-      riskReason = 'Dokumen administrasi kurang lengkap namun harga penawaran masih dalam batas kewajaran historis.';
+    // 2. Tampilkan Nama User dari Login (jika ada)
+    const user = localStorage.getItem('pakOgahUser') || 'Admin';
+    const userDisplay = document.getElementById('userNameDisplay');
+    if (userDisplay) {
+        userDisplay.textContent = user;
     }
 
-    currentAnalyzedData = {
-      id: Date.now(),
-      title: projectName,
-      instansi: 'Data Baru Diinput',
-      risk: riskLabel.toLowerCase().replace(/\b\w/g, l => l.toUpperCase()),
-      score: score > 100 ? 99 : score,
-      type: score >= 80 ? 'critical' : (score >= 60 ? 'high' : 'medium')
-    };
+    // 3. Jalankan fungsi dashboard hanya jika elemen chart tersedia (berada di dashboard.html)
+    if (document.getElementById('trendChart')) {
+        initCharts();
+        initMapPoints();
+        loadInitialAlerts();
+    }
+});
 
-    // Update Result UI
-    document.getElementById('resProjectName').textContent = projectName;
-    document.getElementById('resScore').textContent = currentAnalyzedData.score;
-    document.getElementById('resReason').textContent = riskReason;
+// ==========================================
+// BAGIAN GRAFIK (CHART.JS)
+// ==========================================
+function initCharts() {
+    // Grafik Tren Risiko (Line Chart)
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+            datasets: [{
+                label: 'Risiko Terdeteksi',
+                data: [12, 19, 15, 25, 22, 42],
+                borderColor: '#158066', // Warna Primary (Emerald gelap)
+                backgroundColor: 'rgba(21, 128, 102, 0.2)',
+                borderWidth: 2,
+                tension: 0.4, // Garis melengkung
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { 
+                    grid: { color: 'rgba(255,255,255,0.05)' }, 
+                    ticks: { color: '#9ca3af', font: { size: 10 } } 
+                },
+                x: { 
+                    grid: { display: false }, 
+                    ticks: { color: '#9ca3af', font: { size: 10 } } 
+                }
+            }
+        }
+    });
+
+    // Grafik Kategori (Donut Chart)
+    const ctxPie = document.getElementById('pieChart').getContext('2d');
+    new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+            labels: ['Mark-up Harga', 'Fiktif', 'Kualitas Kurang', 'Lainnya'],
+            datasets: [{
+                data: [45, 25, 20, 10],
+                backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { 
+                    position: 'right', 
+                    labels: { color: '#d1d5db', font: { size: 11 }, padding: 15 } 
+                }
+            },
+            cutout: '75%'
+        }
+    });
+}
+
+// ==========================================
+// BAGIAN PETA & PERINGATAN (MOCK DATA)
+// ==========================================
+function initMapPoints() {
+    const mapContainer = document.getElementById('mapPoints');
+    if (!mapContainer) return;
+
+    // Koordinat simulasi titik peringatan di peta
+    const points = [
+        { x: '25%', y: '45%', color: 'bg-red-500', pulse: true },    // Sumatera
+        { x: '45%', y: '65%', color: 'bg-yellow-500', pulse: false }, // Jawa
+        { x: '75%', y: '50%', color: 'bg-emerald-500', pulse: false } // Sulawesi
+    ];
+
+    points.forEach(pt => {
+        const dot = document.createElement('div');
+        dot.className = `absolute w-3 h-3 rounded-full ${pt.color} shadow-lg z-10`;
+        dot.style.left = pt.x;
+        dot.style.top = pt.y;
+        
+        if (pt.pulse) {
+            const pulse = document.createElement('div');
+            pulse.className = `absolute -inset-2 rounded-full ${pt.color} opacity-40 animate-ping`;
+            dot.appendChild(pulse);
+        }
+        
+        mapContainer.appendChild(dot);
+    });
+}
+
+// Fungsi untuk membuat elemen HTML peringatan baru
+function createAlertElement(title, location, time, isHighRisk = false) {
+    const color = isHighRisk ? 'red' : 'yellow';
+    const icon = isHighRisk ? 'alert-triangle' : 'alert-circle';
     
-    const badge = document.getElementById('resBadge');
-    badge.className = `px-4 py-1.5 rounded-lg font-black text-sm uppercase tracking-wider flex items-center gap-2 border ${riskColor}`;
-    badge.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4"></i> ${riskLabel}`;
+    return `
+    <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex gap-3 hover:bg-white/10 transition cursor-pointer group">
+      <div class="w-10 h-10 rounded-lg bg-${color}-500/20 flex items-center justify-center shrink-0 border border-${color}-500/30 group-hover:bg-${color}-500/30 transition">
+        <i data-lucide="${icon}" class="w-5 h-5 text-${color}-400"></i>
+      </div>
+      <div class="flex-1">
+        <div class="flex justify-between items-start">
+          <h4 class="text-sm font-bold text-white leading-tight">${title}</h4>
+          <span class="text-[10px] text-gray-500 whitespace-nowrap ml-2">${time}</span>
+        </div>
+        <p class="text-xs text-gray-400 mt-1">${location}</p>
+      </div>
+    </div>
+    `;
+}
+
+function loadInitialAlerts() {
+    const alertsList = document.getElementById('alertsList');
+    if (!alertsList) return;
     
-    document.getElementById('aiResultState').classList.remove('hidden');
-    lucide.createIcons();
-  }, 2500); // 2.5 second fake delay
+    // Memuat data peringatan statis di awal
+    alertsList.innerHTML = 
+        createAlertElement('Indikasi Mark-up Pengadaan Alkes', 'RSUD Provinsi, Kode: #892', '10 Menit', true) +
+        createAlertElement('Volume Pekerjaan Tidak Sesuai', 'Dinas PUPR, Proyek Jalan', '1 Jam', false) +
+        createAlertElement('Dokumen Kontrak Bermasalah', 'Dinas Pendidikan, Tender', '3 Jam', true);
+    
+    lucide.createIcons(); // Render ikon untuk elemen baru
+}
+
+// ==========================================
+// BAGIAN LOGIKA MODAL & ANALISIS AI
+// ==========================================
+let currentAnalyzedProject = "";
+
+function toggleInputModal() {
+    const modal = document.getElementById('inputModal');
+    
+    if (modal.classList.contains('hidden')) {
+        // Buka modal
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        
+        // Reset tampilan kembali ke Form input
+        document.getElementById('aiForm').classList.remove('hidden');
+        document.getElementById('aiLoadingState').classList.add('hidden');
+        document.getElementById('aiLoadingState').classList.remove('flex');
+        document.getElementById('aiResultState').classList.add('hidden');
+        
+        // Bersihkan isian form
+        document.getElementById('aiForm').reset();
+    } else {
+        // Tutup modal
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+}
+
+function processAiAnalysis(e) {
+    e.preventDefault(); // Mencegah reload halaman
+    
+    // Ambil data dari form
+    currentAnalyzedProject = document.getElementById('aiProjectName').value;
+    
+    // Elemen state
+    const form = document.getElementById('aiForm');
+    const loading = document.getElementById('aiLoadingState');
+    const result = document.getElementById('aiResultState');
+    
+    // Transisi: Sembunyikan form, tampilkan loading animasi
+    form.classList.add('hidden');
+    loading.classList.remove('hidden');
+    loading.classList.add('flex');
+    
+    // Simulasi waktu proses AI (2.5 detik)
+    setTimeout(() => {
+        // Sembunyikan loading
+        loading.classList.add('hidden');
+        loading.classList.remove('flex');
+        
+        // Mempersiapkan Hasil (Simulasi Skor Acak 60 - 98)
+        document.getElementById('resProjectName').textContent = currentAnalyzedProject;
+        const score = Math.floor(Math.random() * 39) + 60; 
+        document.getElementById('resScore').textContent = score;
+        
+        const badge = document.getElementById('resBadge');
+        const reason = document.getElementById('resReason');
+        
+        // Logika warna & pesan berdasarkan skor risiko
+        if (score >= 85) {
+            badge.className = "px-4 py-1.5 rounded-lg font-black text-sm uppercase tracking-wider flex items-center gap-2 bg-red-500/20 text-red-500 border border-red-500/30";
+            badge.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4"></i> RISIKO TINGGI';
+            reason.className = "text-sm text-white font-medium bg-red-500/10 p-3 rounded-lg border border-red-500/20";
+            reason.textContent = "AI mendeteksi anomali parah! Terdapat mark-up harga barang 350% di atas Harga Perkiraan Sendiri (HPS) dan spesifikasi fiktif.";
+        } else if (score >= 70) {
+            badge.className = "px-4 py-1.5 rounded-lg font-black text-sm uppercase tracking-wider flex items-center gap-2 bg-yellow-500/20 text-yellow-500 border border-yellow-500/30";
+            badge.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i> RISIKO SEDANG';
+            reason.className = "text-sm text-white font-medium bg-yellow-500/10 p-3 rounded-lg border border-yellow-500/20";
+            reason.textContent = "Volume rincian pekerjaan perlu ditinjau ulang. Terdapat perbedaan spesifikasi dengan dokumen kerangka acuan kerja.";
+        } else {
+            badge.className = "px-4 py-1.5 rounded-lg font-black text-sm uppercase tracking-wider flex items-center gap-2 bg-emerald-500/20 text-emerald-500 border border-emerald-500/30";
+            badge.innerHTML = '<i data-lucide="shield-check" class="w-4 h-4"></i> AMAN TERKENDALI';
+            reason.className = "text-sm text-white font-medium bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20";
+            reason.textContent = "Dokumen terverifikasi. Pola anggaran sesuai dengan standar kewajaran historis dan nilai pasar.";
+        }
+        
+        // Tampilkan hasil akhir
+        result.classList.remove('hidden');
+        result.classList.add('block');
+        
+        // Render ikon di dalam badge yang baru diganti
+        lucide.createIcons();
+        
+    }, 2500); // 2500ms = 2.5 detik
 }
 
 function saveAndCloseModal() {
-  if(currentAnalyzedData) {
-    alertsData.unshift(currentAnalyzedData);
-    if(alertsData.length > 5) alertsData.pop();
-    renderAlerts();
-  }
-  toggleInputModal();
+    // Ambil list peringatan dan skor untuk menentukan warna
+    const alertsList = document.getElementById('alertsList');
+    const score = parseInt(document.getElementById('resScore').textContent);
+    const isHighRisk = score >= 85;
+    
+    // Jika risiko sedang atau tinggi, masukkan ke log Peringatan Terkini
+    if (score >= 70) {
+        const newAlertHTML = createAlertElement(
+            `Investigasi AI: ${currentAnalyzedProject}`, 
+            `Skor Risiko: ${score}/100`, 
+            'Baru Saja', 
+            isHighRisk
+        );
+        // Sisipkan ke urutan paling atas
+        alertsList.insertAdjacentHTML('afterbegin', newAlertHTML);
+        lucide.createIcons();
+    }
+    
+    // Tutup modal
+    toggleInputModal();
 }
